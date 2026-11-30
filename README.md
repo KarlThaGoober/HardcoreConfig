@@ -1,6 +1,6 @@
 **A simple configurble hardcore feature handler.**
 
-# HardcoreRevive
+# HardcoreConfig
 
 A lightweight Paper **26.1.2** plugin that adds a 3-revive hardcore spectator system with a craftable **Revive Totem**.
 
