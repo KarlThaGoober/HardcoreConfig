@@ -1,14 +1,17 @@
-name: HardcoreRevive
+name: HardcoreConfig
 version: '1.1.0'
 main: com.karl.hardcorerevive.HardcoreRevive
 api-version: '26.1'
-description: Custom 3-revive spectator hardcore system with a craftable Revive Totem.
+description: 4-Tier Hardcore Soul System with Totem Fragments, Revive Totems, and Soul Cleansers.
 commands:
+  tier:
+    description: Check your current Soul Tier and death count.
+    usage: /tier [player]
   resetrevives:
-    description: Reset a player's death state and revive count.
+    description: Reset a player's death state and Soul Tier.
     usage: /resetrevives <player>
-    permission: hardcorerevive.admin
+    permission: hardcoreconfig.admin
   resetallrevives:
-    description: Reset all players' death states and revive counts.
+    description: Reset all players' death states and Soul Tiers.
     usage: /resetallrevives
-    permission: hardcorerevive.admin
+    permission: hardcoreconfig.admin

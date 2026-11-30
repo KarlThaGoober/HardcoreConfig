@@ -1,1 +1,1 @@
-rootProject.name = "HardcoreRevive"
+rootProject.name = "HardcoreConfig"
