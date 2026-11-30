@@ -1,4 +1,4 @@
-A simple hardcore config manager.
+**A simple hardcore config manager.**
 
 # HardcoreRevive
 
