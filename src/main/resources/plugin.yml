@@ -1,0 +1,14 @@
+name: HardcoreRevive
+version: '1.1.0'
+main: com.karl.hardcorerevive.HardcoreRevive
+api-version: '26.1'
+description: Custom 3-revive spectator hardcore system with a craftable Revive Totem.
+commands:
+  resetrevives:
+    description: Reset a player's death state and revive count.
+    usage: /resetrevives <player>
+    permission: hardcorerevive.admin
+  resetallrevives:
+    description: Reset all players' death states and revive counts.
+    usage: /resetallrevives
+    permission: hardcorerevive.admin
