@@ -270,6 +270,7 @@ public class HardcoreRevive extends JavaPlugin implements Listener {
         ItemMeta meta = item.getItemMeta();
         Player player = event.getPlayer();
 
+        // 1. Soul Cleanser
         if (meta.getPersistentDataContainer().has(cleanserKey, PersistentDataType.BYTE)) {
             event.setCancelled(true);
             UUID uuid = player.getUniqueId();
@@ -307,29 +308,44 @@ public class HardcoreRevive extends JavaPlugin implements Listener {
             return;
         }
 
+        // 2. Revive Totem
         if (item.getType() == Material.TOTEM_OF_UNDYING && meta.getPersistentDataContainer().has(totemKey, PersistentDataType.BYTE)) {
             event.setCancelled(true);
 
-            if (!meta.hasDisplayName()) {
+            if (!meta.hasDisplayName() || meta.displayName() == null) {
                 player.sendMessage(Component.text("Rename this totem in an Anvil to your friend's username first!", NamedTextColor.RED));
                 return;
             }
 
-            String targetName = PlainTextComponentSerializer.plainText().serialize(meta.displayName());
-            if (targetName.equalsIgnoreCase("Revive Totem")) {
+            String targetName = PlainTextComponentSerializer.plainText()
+                    .serialize(meta.displayName())
+                    .trim();
+
+            if (targetName.isEmpty() || targetName.equalsIgnoreCase("Revive Totem")) {
                 player.sendMessage(Component.text("Rename this totem in an Anvil to your friend's username first!", NamedTextColor.RED));
                 return;
             }
 
-            Player target = Bukkit.getPlayerExact(targetName);
-            if (target == null || !target.isOnline()) {
+            // Find online player case-insensitively
+            Player target = null;
+            for (Player online : Bukkit.getOnlinePlayers()) {
+                if (online.getName().equalsIgnoreCase(targetName)) {
+                    target = online;
+                    break;
+                }
+            }
+
+            if (target == null) {
                 player.sendMessage(Component.text(targetName + " must be online in Spectator mode to be revived!", NamedTextColor.RED));
                 return;
             }
 
             String path = "players." + target.getUniqueId();
-            if (!dataConfig.getBoolean(path + ".dead", false)) {
-                player.sendMessage(Component.text(targetName + " is not currently dead!", NamedTextColor.RED));
+            boolean isMarkedDead = dataConfig.getBoolean(path + ".dead", false);
+            boolean isSpectator = target.getGameMode() == GameMode.SPECTATOR;
+
+            if (!isMarkedDead && !isSpectator) {
+                player.sendMessage(Component.text(target.getName() + " is not currently dead!", NamedTextColor.RED));
                 return;
             }
 
@@ -338,7 +354,12 @@ public class HardcoreRevive extends JavaPlugin implements Listener {
             saveData();
 
             item.setAmount(item.getAmount() - 1);
-            if (deathLoc != null) target.teleport(deathLoc);
+            if (deathLoc != null) {
+                target.teleport(deathLoc);
+            } else {
+                target.teleport(player.getLocation());
+            }
+
             target.setGameMode(GameMode.SURVIVAL);
             target.setHealth(20.0);
             target.setFoodLevel(20);
